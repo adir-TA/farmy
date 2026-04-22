@@ -1,0 +1,94 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+layer = 1
+
+[node name="UI" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/UI"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -290.0
+offset_right = 260.0
+offset_bottom = 290.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WheatLabel" type="Label" parent="HUD/UI/VBoxContainer"]
+layout_mode = 2
+text = "0 wheat"
+horizontal_alignment = 1
+
+[node name="PerSecLabel" type="Label" parent="HUD/UI/VBoxContainer"]
+layout_mode = 2
+text = "0.0 per second"
+horizontal_alignment = 1
+
+[node name="PrestigeLabel" type="Label" parent="HUD/UI/VBoxContainer"]
+layout_mode = 2
+text = ""
+horizontal_alignment = 1
+visible = false
+
+[node name="HarvestButton" type="Button" parent="HUD/UI/VBoxContainer"]
+layout_mode = 2
+text = "Harvest Wheat!"
+
+[node name="Sep1" type="HSeparator" parent="HUD/UI/VBoxContainer"]
+layout_mode = 2
+
+[node name="UpgradesLabel" type="Label" parent="HUD/UI/VBoxContainer"]
+layout_mode = 2
+text = "=== Upgrades ==="
+horizontal_alignment = 1
+
+[node name="BetterScytheButton" type="Button" parent="HUD/UI/VBoxContainer"]
+layout_mode = 2
+text = "Better Scythe"
+
+[node name="WindmillButton" type="Button" parent="HUD/UI/VBoxContainer"]
+layout_mode = 2
+text = "Windmill"
+
+[node name="TractorButton" type="Button" parent="HUD/UI/VBoxContainer"]
+layout_mode = 2
+text = "Tractor"
+
+[node name="HireFarmerButton" type="Button" parent="HUD/UI/VBoxContainer"]
+layout_mode = 2
+text = "Hire Farmer"
+
+[node name="Sep2" type="HSeparator" parent="HUD/UI/VBoxContainer"]
+layout_mode = 2
+
+[node name="PrestigeButton" type="Button" parent="HUD/UI/VBoxContainer"]
+layout_mode = 2
+text = "PRESTIGE"
+disabled = true
+
+[node name="AchievementLabel" type="Label" parent="HUD/UI"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 12.0
+offset_right = 200.0
+offset_bottom = 48.0
+text = ""
+horizontal_alignment = 1
+visible = false
