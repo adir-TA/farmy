@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://farmymrkt001"]
+
+[ext_resource type="Script" uid="uid://dwl3b11vh8tpp" path="res://scripts/market.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://dd84ea0bna2ls" path="res://models/farmy_model_market.glb" id="2_iks0y"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iks0y"]
+size = Vector3(0.9794922, 0.91064453, 1)
+
+[node name="Market" type="Node3D" unique_id=1924731805]
+script = ExtResource("1_script")
+
+[node name="farmy_model_market" parent="." unique_id=86495616 instance=ExtResource("2_iks0y")]
+transform = Transform3D(3.577464e-08, 0, -3, 0, 3, 0, 3, 0, 3.577464e-08, 0, 2.95, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1980109875]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=512059534]
+transform = Transform3D(4.6, 0, 0, 0, 10, 0, 0, 0, 4.5, 0, 1.3828523, 0)
+shape = SubResource("BoxShape3D_iks0y")

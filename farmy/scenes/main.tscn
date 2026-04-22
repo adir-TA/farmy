@@ -1,94 +1,126 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://poox7cii4ioe"]
 
-[ext_resource type="Script" path="res://scripts/main.gd" id="1"]
+[ext_resource type="Script" uid="uid://c5hhx2x3xxsun" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="Script" uid="uid://c06hifmiq5efb" path="res://scripts/world.gd" id="2_world"]
+[ext_resource type="Script" uid="uid://bk751kn2sca5w" path="res://scripts/hud.gd" id="3_hud"]
+[ext_resource type="PackedScene" uid="uid://farmymrkt001" path="res://scenes/market.tscn" id="4_market"]
+[ext_resource type="PackedScene" uid="uid://farmyshop001" path="res://scenes/shop_stand.tscn" id="5_shop"]
+[ext_resource type="PackedScene" uid="uid://farmystorage01" path="res://scenes/storage.tscn" id="6_storage"]
 
-[node name="Main" type="Node"]
-script = ExtResource("1")
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
 
-[node name="HUD" type="CanvasLayer" parent="."]
-layer = 1
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("ProceduralSkyMaterial_1")
 
-[node name="UI" type="Control" parent="HUD"]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+sky = SubResource("Sky_1")
+ambient_light_source = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HUD/UI"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -260.0
-offset_top = -290.0
-offset_right = 260.0
-offset_bottom = 290.0
-grow_horizontal = 2
-grow_vertical = 2
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(0.35, 0.6, 0.2, 1)
 
-[node name="WheatLabel" type="Label" parent="HUD/UI/VBoxContainer"]
-layout_mode = 2
-text = "0 wheat"
-horizontal_alignment = 1
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+material = SubResource("StandardMaterial3D_1")
+size = Vector3(40, 0.2, 80)
 
-[node name="PerSecLabel" type="Label" parent="HUD/UI/VBoxContainer"]
-layout_mode = 2
-text = "0.0 per second"
-horizontal_alignment = 1
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(40, 0.2, 80)
 
-[node name="PrestigeLabel" type="Label" parent="HUD/UI/VBoxContainer"]
-layout_mode = 2
-text = ""
-horizontal_alignment = 1
-visible = false
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_1"]
 
-[node name="HarvestButton" type="Button" parent="HUD/UI/VBoxContainer"]
-layout_mode = 2
-text = "Harvest Wheat!"
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
 
-[node name="Sep1" type="HSeparator" parent="HUD/UI/VBoxContainer"]
-layout_mode = 2
+[node name="Main" type="Node3D" unique_id=1033978836]
+script = ExtResource("2_world")
 
-[node name="UpgradesLabel" type="Label" parent="HUD/UI/VBoxContainer"]
-layout_mode = 2
-text = "=== Upgrades ==="
-horizontal_alignment = 1
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2135038408]
+environment = SubResource("Environment_1")
 
-[node name="BetterScytheButton" type="Button" parent="HUD/UI/VBoxContainer"]
-layout_mode = 2
-text = "Better Scythe"
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=960209504]
+transform = Transform3D(0.86602527, -0.3535535, 0.35355362, 0, 0.7071069, 0.70710665, -0.50000024, -0.6123722, 0.61237246, 0, 0, 0)
+light_energy = 1.5
+shadow_enabled = true
 
-[node name="WindmillButton" type="Button" parent="HUD/UI/VBoxContainer"]
-layout_mode = 2
-text = "Windmill"
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1740650894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 15)
 
-[node name="TractorButton" type="Button" parent="HUD/UI/VBoxContainer"]
-layout_mode = 2
-text = "Tractor"
+[node name="Mesh" type="MeshInstance3D" parent="Ground" unique_id=1199231192]
+mesh = SubResource("BoxMesh_1")
 
-[node name="HireFarmerButton" type="Button" parent="HUD/UI/VBoxContainer"]
-layout_mode = 2
-text = "Hire Farmer"
+[node name="Shape" type="CollisionShape3D" parent="Ground" unique_id=1377802546]
+shape = SubResource("BoxShape3D_1")
 
-[node name="Sep2" type="HSeparator" parent="HUD/UI/VBoxContainer"]
-layout_mode = 2
+[node name="Player" type="CharacterBody3D" parent="." unique_id=632239645]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+script = ExtResource("1_player")
 
-[node name="PrestigeButton" type="Button" parent="HUD/UI/VBoxContainer"]
-layout_mode = 2
-text = "PRESTIGE"
-disabled = true
+[node name="Mesh" type="MeshInstance3D" parent="Player" unique_id=725559815]
+mesh = SubResource("CapsuleMesh_1")
 
-[node name="AchievementLabel" type="Label" parent="HUD/UI"]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -200.0
+[node name="Shape" type="CollisionShape3D" parent="Player" unique_id=918105801]
+shape = SubResource("CapsuleShape3D_1")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Player" unique_id=172360206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+spring_length = 5.0
+
+[node name="Camera3D" type="Camera3D" parent="Player/SpringArm3D" unique_id=2001691898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=608570022]
+script = ExtResource("3_hud")
+
+[node name="WheatLabel" type="Label" parent="HUD" unique_id=1651713992]
+offset_left = 12.0
 offset_top = 12.0
-offset_right = 200.0
-offset_bottom = 48.0
-text = ""
-horizontal_alignment = 1
+offset_right = 240.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(1, 1, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 20
+text = "Wheat:  0"
+
+[node name="MoneyLabel" type="Label" parent="HUD" unique_id=1506390639]
+offset_left = 12.0
+offset_top = 48.0
+offset_right = 240.0
+offset_bottom = 78.0
+theme_override_colors/font_color = Color(0.4, 1, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 20
+text = "Money:  $0"
+
+[node name="PromptLabel" type="Label" parent="HUD" unique_id=45264675]
 visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -130.0
+offset_right = 200.0
+offset_bottom = -92.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="Market" parent="." unique_id=575526738 instance=ExtResource("4_market")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.432554, 0, 5)
+
+[node name="ShopStand0" parent="." unique_id=764902354 instance=ExtResource("5_shop")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0.5, 5)
+
+[node name="ShopStand1" parent="." unique_id=969287980 instance=ExtResource("5_shop")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0.5, 7.6)
+shop_type = 1
+
+[node name="ShopStand2" parent="." unique_id=2052301981 instance=ExtResource("5_shop")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0.5, 10.2)
+shop_type = 2

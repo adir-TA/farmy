@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bfdrenogas5aa"]
+
+[ext_resource type="Script" path="res://scripts/farm_plot.gd" id="1_script"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(2.0, 0.15, 2.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(2.0, 0.15, 2.0)
+
+[node name="FarmPlot" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+shape = SubResource("BoxShape3D_1")
+
+[node name="Label3D" type="Label3D" parent="."]
+position = Vector3(0.0, 1.2, 0.0)
+billboard = 1
+font_size = 28
+outline_size = 6
+text = "Empty"

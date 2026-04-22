@@ -1,0 +1,88 @@
+FARMY — 3D MODELS NEEDED
+========================
+Good free source: Kenney.nl (Farm Kit, Nature Kit, Furniture Kit)
+Format needed: GLTF/GLB or OBJ (Godot-compatible)
+
+
+── CHARACTERS ───────────────────────────────────────────────────────────────
+
+[ ] Farmer / Player character (low-poly, can be simple)
+    - Idle animation
+    - Walk animation
+    - Interact/plant animation (optional for now)
+
+[ ] Worker NPC (same model as player is fine, different color/hat)
+    - Walk animation
+
+
+── FARM PLOTS ───────────────────────────────────────────────────────────────
+
+Farm plots need visual states. Either swap the whole model per state,
+or use one plot base + separate crop models placed on top.
+
+[ ] Plot base — tilled dirt square (used for all states)
+
+Crop models (one per growth stage: seedling → half-grown → ready):
+[ ] Wheat — 3 stages
+[ ] Corn — 3 stages
+[ ] Tomato — 3 stages
+[ ] Sunflower — 3 stages
+
+
+── MACHINES ─────────────────────────────────────────────────────────────────
+
+[ ] Mill (grinds wheat → flour)
+[ ] Oven / Bakery (flour → bread)
+[ ] Oil Press (sunflower → oil)
+[ ] Cannery (tomato → canned tomato)
+
+
+── BUILDINGS / STRUCTURES ───────────────────────────────────────────────────
+
+[ ] Barn (main farm building, decorative for now)
+[ ] Market stall / stand (where player sells goods)
+[ ] Seed shop stand (where player buys seeds)
+[ ] Small Fridge (already in game as blue box — needs a proper fridge model)
+
+
+── WORLD / ENVIRONMENT ──────────────────────────────────────────────────────
+
+[ ] Wooden fence (straight segment + corner piece)
+[ ] Dirt path / gravel path tile
+[ ] Grass ground tile (to replace flat green plane)
+[ ] Tree (a few variations, decorative)
+[ ] Bush / shrub (decorative)
+[ ] Hay bale (decorative, very farm-y)
+[ ] Wooden crate or barrel (decorative / storage hint)
+[ ] Signpost (for zone labels like "Starter Fields", "South Fields")
+
+
+── ITEMS / PICKUPS (smaller models, shown in world or UI) ───────────────────
+
+[ ] Wheat bundle / bag
+[ ] Corn
+[ ] Tomato
+[ ] Sunflower
+[ ] Flour sack
+[ ] Bread loaf
+[ ] Oil bottle
+[ ] Canned tomato tin
+[ ] Seed bag (generic, used for all seed types)
+
+
+── NICE TO HAVE (not urgent) ────────────────────────────────────────────────
+
+[ ] Old farmer NPC (for story/tutorial character)
+[ ] Tractor (decorative, hints at future automation)
+[ ] Scarecrow (decorative)
+[ ] Well (decorative)
+[ ] Watering can (decorative / early game item hint)
+
+
+── NOTES ────────────────────────────────────────────────────────────────────
+
+- Low-poly / stylized art style preferred (not realistic)
+- Kenney Farm Kit covers a lot of the environment and building pieces
+- Characters can be simple (Kenney has character packs too)
+- Item models can be tiny/simple since they mostly show in UI inventory slots
+- Crop stages can be reused across crop types if needed (just recolor)

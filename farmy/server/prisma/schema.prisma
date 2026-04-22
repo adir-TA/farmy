@@ -1,0 +1,140 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Player {
+  id        String            @id
+  name      String
+  money     Int               @default(0)
+  farmId    String?
+  farm      Farm?             @relation(fields: [farmId], references: [id])
+  posX      Float             @default(0)
+  posY      Float             @default(2)
+  posZ      Float             @default(0)
+  inventory PlayerInventory[]
+  createdAt DateTime          @default(now())
+}
+
+model Farm {
+  id            String          @id @default(cuid())
+  name          String          @unique
+  plotRows      Int             @default(2)
+  speedLevel    Int             @default(0)
+  plotPurchases Int             @default(0)
+  workerCount   Int             @default(0)
+  players       Player[]
+  plots         Plot[]
+  workers       DBWorker[]
+  inventory     FarmInventory[]
+  machines      Machine[]
+  zones         Zone[]
+  contracts     Contract[]
+  placedObjects PlacedObject[]
+}
+
+// Furniture and interactable objects placed on the farm
+// data field stores type-specific JSON (e.g. fridge slot contents)
+model PlacedObject {
+  id         String @id @default(cuid())
+  farmId     String
+  farm       Farm   @relation(fields: [farmId], references: [id])
+  objectType String // "small_fridge", "table", "locker", etc.
+  x          Float
+  y          Float  @default(0)
+  z          Float
+  rotY       Float  @default(0)
+  data       String @default("{}")
+}
+
+model Plot {
+  id        String    @id @default(cuid())
+  farmId    String
+  farm      Farm      @relation(fields: [farmId], references: [id])
+  zoneId    String?
+  zone      Zone?     @relation(fields: [zoneId], references: [id])
+  col       Int
+  row       Int
+  state     String    @default("empty")
+  cropType  String    @default("wheat")
+  plantedAt DateTime?
+}
+
+model DBWorker {
+  id     String @id @default(cuid())
+  farmId String
+  farm   Farm   @relation(fields: [farmId], references: [id])
+  posX   Float  @default(0)
+  posY   Float  @default(2)
+  posZ   Float  @default(4)
+  state  String @default("idle")
+}
+
+// Shared farm storage — one row per item type per farm
+model FarmInventory {
+  id       String @id @default(cuid())
+  farmId   String
+  farm     Farm   @relation(fields: [farmId], references: [id])
+  itemType String // "wheat", "corn", "tomato", "flour", "bread", "oil", etc.
+  quantity Int    @default(0)
+
+  @@unique([farmId, itemType])
+}
+
+// What a player is physically carrying (limited backpack)
+model PlayerInventory {
+  id       String    @id @default(cuid())
+  playerId String
+  player   Player    @relation(fields: [playerId], references: [id])
+  itemType String
+  quantity Int       @default(0)
+  spoilAt  DateTime?
+
+  @@unique([playerId, itemType])
+}
+
+// Processing machines — mill, oven, press, cannery, etc.
+model Machine {
+  id          String    @id @default(cuid())
+  farmId      String
+  farm        Farm      @relation(fields: [farmId], references: [id])
+  machineType String    // "mill", "oven", "press", "cannery"
+  state       String    @default("idle") // "idle", "processing", "done"
+  inputItem   String?   // item currently loaded
+  inputQty    Int       @default(0)
+  outputItem  String?   // what it will produce
+  outputQty   Int       @default(0)
+  startedAt   DateTime?
+  posX        Float     @default(0)
+  posY        Float     @default(0)
+  posZ        Float     @default(0)
+}
+
+// Unlockable farm zones
+model Zone {
+  id         String  @id @default(cuid())
+  farmId     String
+  farm       Farm    @relation(fields: [farmId], references: [id])
+  zoneName   String  // "starter", "greenhouse", "orchard", "forest"
+  unlocked   Boolean @default(false)
+  unlockCost Int     @default(0)
+  plots      Plot[]
+}
+
+// Delivery contracts — "bring 10 flour by tonight for $200"
+model Contract {
+  id        String    @id @default(cuid())
+  farmId    String
+  farm      Farm      @relation(fields: [farmId], references: [id])
+  slot      Int       @default(0)
+  itemType  String
+  quantity  Int
+  reward    Int
+  status    String    @default("active") // "active", "completed", "failed"
+  expiresAt DateTime?
+  createdAt DateTime  @default(now())
+}

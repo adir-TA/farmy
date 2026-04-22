@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://farmywrkr001"]
+
+[ext_resource type="Script" path="res://scripts/worker.gd" id="1_script"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_1"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
+
+[node name="Worker" type="CharacterBody3D"]
+script = ExtResource("1_script")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_1")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_1")
+
+[node name="Label3D" type="Label3D" parent="."]
+position = Vector3(0.0, 1.3, 0.0)
+billboard = 1
+font_size = 24
+outline_size = 5
+text = "Idle"

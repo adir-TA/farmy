@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://farmyshop001"]
+
+[ext_resource type="Script" path="res://scripts/shop_stand.gd" id="1_script"]
+
+[sub_resource type="StandardMaterial3D" id="SM_1"]
+albedo_color = Color(0.2, 0.5, 0.9, 1)
+
+[sub_resource type="BoxMesh" id="BM_1"]
+size = Vector3(1.5, 1.0, 0.8)
+material = SubResource("SM_1")
+
+[sub_resource type="BoxShape3D" id="BS_1"]
+size = Vector3(1.5, 1.0, 0.8)
+
+[node name="ShopStand" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("BM_1")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+shape = SubResource("BS_1")
+
+[node name="Label3D" type="Label3D" parent="."]
+position = Vector3(0.0, 0.8, 0.0)
+billboard = 1
+font_size = 26
+outline_size = 6
+text = "Shop"
